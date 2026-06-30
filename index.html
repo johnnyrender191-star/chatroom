@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Chat Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="join-screen" class="screen active">
+    <div class="join-card">
+      <h1>💬 Chat Room</h1>
+      <p class="subtitle">Pick a nickname to join the conversation</p>
+
+      <input id="nickname-input" type="text" placeholder="Your nickname…" maxlength="24" autocomplete="off">
+      <button id="join-btn">Join Room</button>
+
+      <div class="qr-section">
+        <p class="qr-hint">📱 Scan to join from your phone</p>
+        <img id="qr-image" src="" alt="QR Code to join this chat room">
+        <p id="qr-url" class="qr-url"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="chat-screen" class="screen">
+    <header>
+      <div class="header-left">
+        <h2>💬 Chat Room</h2>
+        <span id="online-count" class="online-badge">0 online</span>
+      </div>
+      <button id="leave-btn" class="leave-btn" title="Leave room">🚪</button>
+    </header>
+
+    <div id="messages-container">
+      <div id="messages"></div>
+    </div>
+
+    <div id="typing-indicator" class="typing-indicator hidden"></div>
+
+    <div id="input-area">
+      <button id="emoji-btn" title="Emojis">😊</button>
+      <div id="emoji-picker" class="emoji-picker hidden"></div>
+      <input id="message-input" type="text" placeholder="Type a message…" maxlength="1000" autocomplete="off">
+      <button id="send-btn" title="Send">📨</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
